@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEA Dashboard - Bar Chart Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --pea-purple: #6c2d91;
+            --pea-gold: #ffc107;
+            --bg-body: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body { font-family: 'Sarabun', sans-serif; background-color: var(--bg-body); margin: 0; color: #333; }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--pea-purple);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .header img { height: 45px; margin-right: 15px; }
+        .header h1 { font-size: 1.2rem; color: var(--pea-purple); margin: 0; }
+
+        /* Filter Section */
+        .filter-section {
+            background: #fff;
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .filter-label { font-weight: 600; color: var(--pea-purple); }
+        select {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid var(--pea-purple);
+            font-family: 'Sarabun';
+            min-width: 300px;
+            cursor: pointer;
+        }
+
+        .container { max-width: 1240px; margin: 25px auto; padding: 0 15px; }
+
+        .card { background: var(--white); border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .card-title { font-weight: 600; margin-bottom: 20px; color: var(--pea-purple); border-left: 5px solid var(--pea-gold); padding-left: 12px; }
+        
+        /* Bar Chart Box */
+        .chart-box { height: 400px; width: 100%; position: relative; }
+
+        /* Table Design */
+        .table-res { overflow-x: auto; border-radius: 10px; border: 1px solid #eee; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { background: #f8f4ff; color: var(--pea-purple); padding: 14px; text-align: left; position: sticky; top: 0; border-bottom: 2px solid #ddd; white-space: nowrap; }
+        td { padding: 12px 14px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #fcfaff; }
+
+        #loader { position: fixed; inset: 0; background: white; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid var(--pea-purple); border-radius: 50%; animation: spin 1s linear infinite; }
